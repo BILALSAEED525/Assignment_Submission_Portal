@@ -1,12 +1,21 @@
-// Reads and writes submissions to a JSON file.
-// The file location can be changed with the DATA_FILE environment variable
-// (useful later for tests, so they don't touch your real data).
+// Reads and writes submissions to a JSON file inside DATA_DIR.
+// Both DATA_DIR (and optional DATA_FILE override) can be changed via environment
+// variables so containers can mount a volume and tests can use temporary storage.
 
 const fs = require('fs');
 const path = require('path');
 
+function getDataDir() {
+  return process.env.DATA_DIR
+    ? path.resolve(process.env.DATA_DIR)
+    : path.join(__dirname, 'data');
+}
+
 function getDataFile() {
-  return process.env.DATA_FILE || path.join(__dirname, 'data', 'submissions.json');
+  if (process.env.DATA_FILE) {
+    return path.resolve(process.env.DATA_FILE);
+  }
+  return path.join(getDataDir(), 'submissions.json');
 }
 
 function readSubmissions() {
@@ -30,4 +39,4 @@ function saveSubmission(submission) {
   return submission;
 }
 
-module.exports = { readSubmissions, saveSubmission };
+module.exports = { readSubmissions, saveSubmission, getDataDir, getDataFile };

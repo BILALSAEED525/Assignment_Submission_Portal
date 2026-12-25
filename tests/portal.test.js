@@ -2,12 +2,14 @@
 // Run with: npm test
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
-// 1) Use a separate file for test data, so tests never touch the real submissions.
-//    storage.js reads this environment variable.
-const TEST_FILE = path.join(__dirname, 'test-submissions.json');
-process.env.DATA_FILE = TEST_FILE;
+// 1) Use a dedicated temporary directory for test data, so tests never touch real submissions.
+//    storage.js reads DATA_DIR from the environment.
+const TEST_DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'portal-test-'));
+process.env.DATA_DIR = TEST_DATA_DIR;
+delete process.env.DATA_FILE;
 
 const request = require('supertest');
 const app = require('../app'); // the Express app, without starting the server
@@ -22,12 +24,12 @@ const validSubmission = {
 
 // 2) Start every test with an empty data file
 beforeEach(() => {
-  fs.rmSync(TEST_FILE, { force: true });
+  fs.rmSync(path.join(TEST_DATA_DIR, 'submissions.json'), { force: true });
 });
 
 // Clean up after all tests have finished
 afterAll(() => {
-  fs.rmSync(TEST_FILE, { force: true });
+  fs.rmSync(TEST_DATA_DIR, { recursive: true, force: true });
 });
 
 describe('Assignment submission portal', () => {
@@ -71,5 +73,13 @@ describe('Assignment submission portal', () => {
     // The submission must NOT be saved
     const list = await request(app).get('/api/submissions');
     expect(list.body).toHaveLength(0);
+  });
+
+  // Test case 4: health check endpoint responds 200 OK
+  test('returns ok status on the health endpoint', async () => {
+    const res = await request(app).get('/health');
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ status: 'ok' });
   });
 });

@@ -1,0 +1,11 @@
+node_modules
+npm-debug.log*
+.git
+.github
+.env
+data
+tests/test-submissions.json
+test-report.json
+jest-results.json
+test-reports
+junit*.xml

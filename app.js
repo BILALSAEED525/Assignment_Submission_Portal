@@ -17,6 +17,11 @@ app.get('/validate.js', (req, res) => {
   res.sendFile(path.join(__dirname, 'validate.js'));
 });
 
+// Health check endpoint for container readiness and pipeline verification
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'ok' });
+});
+
 // List all saved submissions (newest first)
 app.get('/api/submissions', (req, res) => {
   const submissions = readSubmissions().slice().reverse();
