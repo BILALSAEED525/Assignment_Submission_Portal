@@ -163,6 +163,11 @@ The Jenkins Pipeline job (`Pipeline script from SCM`) checks GitHub automaticall
 
 After every run (passing or failing), the `post { always }` block removes temporary test containers and publishes JUnit test results.
 
+### Jenkins Credentials & Trigger Setup
+
+- **SCM Trigger:** Poll SCM (`* * * * *`) checks `origin/main` every minute and triggers a build automatically on new commits (no public tunnel required).
+- **Credentials Store:** Docker Hub authentication uses Jenkins credential ID `dockerhub-creds` (`Username with password`) bound securely via `withCredentials`.
+
 ## Author
 
 M. Bilal Saeed, CSC418 DevOps, Lab Final
