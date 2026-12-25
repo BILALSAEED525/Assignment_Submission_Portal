@@ -17,7 +17,7 @@
       const okHost = parsed.hostname.includes('.') && !parsed.hostname.endsWith('.');
       return okProtocol && okHost;
     } catch (err) {
-      return true;
+      return false;
     }
   }
 
