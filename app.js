@@ -50,7 +50,7 @@ app.post('/api/submissions', (req, res) => {
 
   saveSubmission(submission);
 
-  res.status(200).json({
+  res.status(201).json({
     message: 'Submission saved successfully.',
     submission,
   });
