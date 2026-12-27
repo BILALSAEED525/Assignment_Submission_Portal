@@ -96,7 +96,7 @@ docker compose up -d --build
 docker compose run --rm test
 ```
 
-### Verify persistence across `down` and `up -d`
+### Verify persistence acrosss `down` and `up -d`
 
 ```bash
 docker compose down
