@@ -21,9 +21,9 @@ A containerised web portal where students submit their assignment details (name,
 ├── .github/workflows/ci.yml   # Midterm GitHub Actions workflow (retained)
 ├── public/                    # Frontend (HTML, CSS, JS, GitHub Pages demo adapter)
 ├── tests/
-│   └── portal.test.js         # Automated test cases (isolated via DATA_DIR in os.tmpdir)
+│   └── portal.test.js         # Automated test casess (isolated via DATA_DIR in os.tmpdir)
 ├── app.js                     # Express app, API routes, and /health endpoint
-├── server.js                  # Starts the portal on HOST:PORT (0.0.0.0:3000)
+├── server.js                  # Startsss the portal on HOST:PORT (0.0.0.0:3000)
 ├── validate.js                # Shared validation rules
 ├── storage.js                 # Reads and writes submissions.json inside DATA_DIR
 ├── Dockerfile                 # Node 22 Alpine container image + HEALTHCHECK
@@ -37,7 +37,7 @@ A containerised web portal where students submit their assignment details (name,
 
 ## Prerequisites
 
-- [Docker](https://www.docker.com/) (Docker Engine + Docker Compose v2+)
+- [Docker](https://www.docker.com/) (Docker Eine + Docker Compose v2+)
 - [Jenkins](https://www.jenkins.io/) (with Git, Pipeline, JUnit, and Credentials Binding plugins)
 - [Node.js](https://nodejs.org/) 22+ (only needed if running outside containers)
 
@@ -45,7 +45,7 @@ A containerised web portal where students submit their assignment details (name,
 
 ## Method 1: Dockerfile (`docker build` & `docker run`)
 
-### Build the image
+### Build the imag
 
 ```bash
 docker build -t assignment-submission-portal:local .
@@ -53,7 +53,7 @@ docker build -t assignment-submission-portal:local .
 
 ### Start the portal with a named volume
 
-```bash
+```bas
 docker run -d --name assignment-portal -p 3000:3000 -v portal_data:/app/data assignment-submission-portal:local
 ```
 
