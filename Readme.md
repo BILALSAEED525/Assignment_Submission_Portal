@@ -45,7 +45,7 @@ A containerised web portal where students submit their assignment details (name,
 
 ## Method 1: Dockerfile (`docker build` & `docker run`)
 
-### Build the imag
+### Build the ima
 
 ```bash
 docker build -t assignment-submission-portal:local .
